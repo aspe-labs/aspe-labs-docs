@@ -49,3 +49,7 @@ The vault operates automated grid trading on Hyperliquid perpetual markets. Depo
 * [Fees](protocol/fees.md) — complete fee breakdown
 * [Track Record](transparency/track-record.md) — full performance data
 * [Depositing](using-the-vault/depositing.md) — get started
+
+---
+
+> **Disclaimer:** ASPE Labs is an experimental DeFi protocol. Use at your own risk. Past performance does not guarantee future results. This is not financial advice. Smart contracts may contain bugs. See [Understanding Risks](protocol/understanding-risks.md) for details.

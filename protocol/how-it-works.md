@@ -56,3 +56,7 @@ Your vault shares are standard ERC20 tokens. This means:
 * [Fees](fees.md) — fee structure and high-water mark
 * [Depositing](../using-the-vault/depositing.md) — step-by-step deposit guide
 * [Understanding Risks](understanding-risks.md) — what can go wrong
+
+---
+
+> **Disclaimer:** ASPE Labs is an experimental DeFi protocol. Use at your own risk. This is not financial advice. See [Understanding Risks](understanding-risks.md).
