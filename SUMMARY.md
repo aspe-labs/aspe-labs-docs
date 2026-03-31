@@ -1,16 +1,22 @@
 # Table of contents
 
-* [Welcome](README.md)
+* [What is ASPE Labs?](README.md)
 
-## Getting Started
+## Protocol
 
-* [Quickstart](getting-started/quickstart.md)
-* [Publish your docs](getting-started/publish-your-docs.md)
+* [How It Works](protocol/how-it-works.md)
+* [Fees](protocol/fees.md)
+* [Security](protocol/security.md)
+* [Understanding Risks](protocol/understanding-risks.md)
 
-## Basics
+## Using the Vault
 
-* [Editor](basics/editor.md)
-* [Markdown](basics/markdown.md)
-* [Images & media](basics/images-and-media.md)
-* [Interactive blocks](basics/interactive-blocks.md)
-* [Integrations](basics/integrations.md)
+* [Depositing](using-the-vault/depositing.md)
+* [Withdrawing](using-the-vault/withdrawing.md)
+* [FAQ](using-the-vault/faq.md)
+
+## Transparency
+
+* [Track Record](transparency/track-record.md)
+* [Contract Addresses](transparency/contract-addresses.md)
+* [Data Access](transparency/data-access.md)
