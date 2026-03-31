@@ -32,7 +32,7 @@ Vault shares (ERC20 tokens) appear in your wallet immediately after the transact
 
 ## What happens after you deposit
 
-The trading bot detects new capital within approximately 5 seconds and scales its positions proportionally. You do not need to do anything — the strategy is fully automated.
+The trading bot detects new capital automatically and adjusts accordingly. You do not need to do anything — the strategy is fully automated.
 
 Your shares increase in value as the strategy generates returns. You can check the current share price anytime by querying `convertToAssets(1e18)` on the vault contract.
 

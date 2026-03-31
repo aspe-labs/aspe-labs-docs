@@ -92,7 +92,6 @@ Hyperliquid's portfolio margin system is pre-alpha software. Unlike per-position
 **Specific risks:**
 * Portfolio-level liquidation may behave unexpectedly under stress
 * Pre-alpha software may contain bugs
-* Hyperliquid caps portfolio margin accounts at $500K
 
 **Not mitigated:** Portfolio margin is new and not battle-tested at scale.
 

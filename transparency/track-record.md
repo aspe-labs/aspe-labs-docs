@@ -40,12 +40,12 @@ Full performance data for the ASPE Labs grid trading strategy, operating since F
 
 ## Major drawdowns
 
-| Period | Drawdown | Duration | Recovery | Market context |
-| --- | --- | --- | --- | --- |
-| Jan–Feb 2026 | -40.3% | 31 days | Recovered Feb 14 | Broad crypto decline |
-| Jul 2025 | -15.8% | 18 days | Recovered Jul 24 | Directional market move |
-| Nov–Dec 2025 | -14.1% | 23 days | Recovered Dec 4 | Broad crypto decline |
-| Dec 2025–Jan 2026 | -13.5% | 29 days | Recovered Jan 2 | Low volatility period |
+| Period | Drawdown | Duration | Recovery |
+| --- | --- | --- | --- |
+| Jan–Feb 2026 | -40.3% | 31 days | Recovered Feb 14 |
+| Jul 2025 | -15.8% | 18 days | Recovered Jul 24 |
+| Nov–Dec 2025 | -14.1% | 23 days | Recovered Dec 4 |
+| Dec 2025–Jan 2026 | -13.5% | 29 days | Recovered Jan 2 |
 
 All historical drawdowns have been fully recovered. This does not guarantee future recovery.
 

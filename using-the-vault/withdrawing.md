@@ -18,7 +18,7 @@ Call `requestRedeem` on the vault contract (or use the vault interface) with the
 
 ### 2. Wait for processing
 
-The trading bot detects your request and closes positions proportionally to free up USDC. Under normal conditions, this completes in a single bot iteration (~5 seconds).
+The trading bot detects your request and closes positions to free up USDC. Under normal conditions, this completes shortly after the request is submitted.
 
 ### 3. Claim USDC
 
@@ -28,11 +28,11 @@ Once your request is processed, call `claimRedeem` to receive your USDC. The amo
 
 | Scenario | Expected time |
 | --- | --- |
-| Normal conditions | ~5 seconds (single iteration) |
+| Normal conditions | Seconds to minutes |
 | Multiple simultaneous requests | May take multiple iterations |
 | Extreme market conditions | Longer — positions need time to unwind |
 
-Requests are processed in FIFO order. If a batch exceeds the capacity that can be unwound in one iteration, remaining requests carry over to the next iteration.
+Requests are processed in FIFO order. If a batch exceeds the capacity that can be unwound at once, remaining requests carry over to the next processing cycle.
 
 ## Slippage
 
