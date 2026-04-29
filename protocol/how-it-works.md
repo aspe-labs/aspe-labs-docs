@@ -39,16 +39,18 @@ Your vault shares are standard ERC20 tokens. This means:
 * **Composable** — use shares as collateral in other DeFi protocols (when integrations become available)
 * **Verifiable** — check the share price anytime via `convertToAssets()` on-chain
 
-## How it differs from traditional funds
+## Verify the share-pricing logic
 
-| Aspect | ASPE Labs Vault | Traditional Fund |
-| --- | --- | --- |
-| Custody | Smart contract (trustless) | Fund manager (trust-based) |
-| Share pricing | Real-time on-chain | NAV calculated periodically |
-| Withdrawals | On-chain, anytime | Subject to lock-ups and gates |
-| Transparency | Every trade on-chain | Quarterly reports |
-| Fee enforcement | Smart contract (high-water mark) | Contractual agreement |
-| Minimum | None | Often $100K+ |
+Share value is computed on-chain via the standard ERC-4626 view function. Anyone can read it permissionlessly:
+
+```solidity
+// Excerpt from the ASPE Labs vault contract (ERC-4626 standard)
+function convertToAssets(uint256 shares) external view returns (uint256 assets);
+```
+
+Calling `convertToAssets(1e18)` returns the current USDC value of one share, in USDC base units. This is the same function the vault uses internally for deposits, withdrawals, and reporting. There is no hidden NAV calculation or off-chain pricing oracle in the path between you and your shares.
+
+Read the full contract on [HyperScan](https://hyperscan.com/address/0xe67c82f0970D66d8b84dB43F2392E77CE7e4ED75).
 
 ## Related links
 
@@ -58,5 +60,7 @@ Your vault shares are standard ERC20 tokens. This means:
 * [Understanding Risks](understanding-risks.md) — what can go wrong
 
 ---
+
+*Last updated: 2026-04-29.*
 
 > **Disclaimer.** ASPE Labs operates automated quantitative trading strategies on decentralized protocols. Performance figures shown (including total return, Sharpe ratio, drawdown, and monthly metrics) are historical and verified on-chain via Hyperliquid and Dune Analytics. Past performance does not guarantee or indicate future results. Trading on decentralized protocols involves risk of loss, including the total loss of deposited capital, smart-contract risk, liquidity risk, and operational risk. ASPE Labs is not a registered investment advisor, broker-dealer, or collective investment scheme, and does not provide investment advice. Users are responsible for assessing their own suitability, seeking independent professional advice, and complying with applicable laws and regulations in their jurisdiction.

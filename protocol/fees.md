@@ -1,19 +1,21 @@
 # Fees
 
-ASPE Labs charges a performance fee only. If there is no profit, there is no fee.
+**0% on losses. 10% only on new high-water marks.**
 
 ## Fee structure
 
 | Fee type | Rate | Notes |
 | --- | --- | --- |
 | Management fee | **0%** | No annual charge on AUM |
-| Performance fee | **10%** | On new highs only (high-water mark) |
+| Performance fee | **10%** | On new highs only (high-water mark, per-vault) |
 | Entry fee | **0%** | No charge on deposits |
-| Exit fee | **0%** | No charge on withdrawals (v1) |
+| Exit fee | **0%** | No charge on withdrawals |
 
 ## High-water mark explained
 
 The 10% performance fee only applies to **new profits above the previous high**. If the vault drops in value and then recovers, no fee is charged until the share price exceeds its all-time high.
+
+**The HWM is per-vault, not per-depositor.** New depositors do not pay performance fees on profits that accrued before their deposit — only on profits realized after the share price reaches a new high above the previous all-time peak.
 
 **Example:**
 
@@ -24,6 +26,14 @@ The 10% performance fee only applies to **new profits above the previous high**.
 5. Rises to $1.30 — fee charged on $0.10 new profit only (10% = $0.01 per share)
 
 The high-water mark is enforced on-chain by the smart contract.
+
+## Fee logic is immutable
+
+Fee logic lives in the immutable vault contract — not in a config file, off-chain rules engine, or governance vote. The 0% management fee, 10% performance fee, and high-water mark mechanism are encoded directly in Solidity and verified on-chain ([Contract Addresses](../transparency/contract-addresses.md)).
+
+## Notice on changes
+
+Any change to fee parameters within contract-defined caps requires **14 days' public notice** via Twitter ([@AspeLabs](https://twitter.com/AspeLabs)) and a milestone entry in the public knowledge base. Changes to fee logic itself require a contract upgrade through the timelock and are reflected in the [changelog](https://aspelabs.xyz/changelog.html).
 
 ## How we compare
 
