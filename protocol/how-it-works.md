@@ -59,4 +59,4 @@ Your vault shares are standard ERC20 tokens. This means:
 
 ---
 
-> **Disclaimer:** ASPE Labs is an experimental DeFi protocol. Use at your own risk. This is not financial advice. See [Understanding Risks](understanding-risks.md).
+> **Disclaimer.** ASPE Labs operates automated quantitative trading strategies on decentralized protocols. Performance figures shown (including total return, Sharpe ratio, drawdown, and monthly metrics) are historical and verified on-chain via Hyperliquid and Dune Analytics. Past performance does not guarantee or indicate future results. Trading on decentralized protocols involves risk of loss, including the total loss of deposited capital, smart-contract risk, liquidity risk, and operational risk. ASPE Labs is not a registered investment advisor, broker-dealer, or collective investment scheme, and does not provide investment advice. Users are responsible for assessing their own suitability, seeking independent professional advice, and complying with applicable laws and regulations in their jurisdiction.

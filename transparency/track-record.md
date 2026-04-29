@@ -51,11 +51,11 @@ All historical drawdowns have been fully recovered. This does not guarantee futu
 
 ## Dune dashboard
 
-Interactive charts including equity curve and drawdown visualization are available on the public Dune dashboard.
+Interactive charts including equity curve, drawdown visualization, monthly returns and per-trade statistics are available on the public Dune dashboard.
 
-*Dashboard link: coming soon.*
+[**dune.com/aspe/performance**](https://dune.com/aspe/performance) — refreshed daily.
 
-> **Past performance does not guarantee future results.** The strategy has experienced significant drawdowns and will likely experience them again. Only deposit what you can afford to lose.
+> **Disclaimer.** ASPE Labs operates automated quantitative trading strategies on decentralized protocols. Performance figures shown (including total return, Sharpe ratio, drawdown, and monthly metrics) are historical and verified on-chain via Hyperliquid and Dune Analytics. Past performance does not guarantee or indicate future results. Trading on decentralized protocols involves risk of loss, including the total loss of deposited capital, smart-contract risk, liquidity risk, and operational risk. ASPE Labs is not a registered investment advisor, broker-dealer, or collective investment scheme, and does not provide investment advice. Users are responsible for assessing their own suitability, seeking independent professional advice, and complying with applicable laws and regulations in their jurisdiction.
 
 ## Related links
 

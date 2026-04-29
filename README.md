@@ -52,4 +52,4 @@ The vault operates automated grid trading on Hyperliquid perpetual markets. Depo
 
 ---
 
-> **Disclaimer:** ASPE Labs is an experimental DeFi protocol. Use at your own risk. Past performance does not guarantee future results. This is not financial advice. Smart contracts may contain bugs. See [Understanding Risks](protocol/understanding-risks.md) for details.
+> **Disclaimer.** ASPE Labs operates automated quantitative trading strategies on decentralized protocols. Performance figures shown (including total return, Sharpe ratio, drawdown, and monthly metrics) are historical and verified on-chain via Hyperliquid and Dune Analytics. Past performance does not guarantee or indicate future results. Trading on decentralized protocols involves risk of loss, including the total loss of deposited capital, smart-contract risk, liquidity risk, and operational risk. ASPE Labs is not a registered investment advisor, broker-dealer, or collective investment scheme, and does not provide investment advice. Users are responsible for assessing their own suitability, seeking independent professional advice, and complying with applicable laws and regulations in their jurisdiction.
