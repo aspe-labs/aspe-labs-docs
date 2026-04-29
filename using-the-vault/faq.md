@@ -1,67 +1,89 @@
 # FAQ
 
-## What is ASPE Labs?
+Hi — what brings you here? Questions are grouped by intent so you can scan to the section that matches what you're trying to figure out. If you don't see your question, [contact@aspelabs.xyz](mailto:contact@aspelabs.xyz).
 
-ASPE Labs is a quantitative yield lab building on-chain vault strategies. The first product is an automated grid trading vault on Hyperliquid, offering verifiable real yield with 0% management fee and full transparency. See [What is ASPE Labs?](../README.md)
+## What is this?
 
-## Who operates the vault?
+### What is ASPE Labs?
 
-Built by a quant engineer with background in mathematics and blockchain infrastructure. The operator has been running the strategy with own capital since February 2025. ASPE Labs operates pseudonymously — identity disclosure is planned for later phases once a legal structure is in place.
+ASPE Labs is a quantitative yield lab building on-chain vault strategies. The first product is an automated grid trading vault on Hyperliquid, offering verifiable real yield with 0% management fee and full transparency. See [What is ASPE Labs?](../README.md).
 
-## How does the grid trading strategy work?
+### Who operates the vault?
 
-ASPE Labs operates automated grid trading on Hyperliquid perpetual markets. The strategy places orders at multiple price levels and profits from volatility within ranges. All parameters are managed off-chain by the trading bot — the strategy logic is never on-chain, protecting intellectual property by design. For details on how the vault secures your funds, see [Security](../protocol/security.md).
+A quant engineer with a background in mathematics and blockchain infrastructure. The operator has been running the strategy with own capital since February 2025. ASPE Labs operates pseudonymously in Phase 0 — identity disclosure is planned for later phases once a legal structure is in place.
 
-## What is the track record?
+### Is there a token?
 
-+193.5% total return (TWR) over ~13 months operating with own capital. Sharpe ratio of 1.86 and maximum drawdown of -40.3%. Full performance data and monthly returns available on the [Track Record](../transparency/track-record.md) page.
+No. There is no ASPE Labs governance token. Vault shares are the only token issued, and they represent direct ownership of vault assets. A token may be considered in later phases only if traction justifies it and a legal structure supports it.
 
-## What are the fees?
+### What is ERC-4626?
 
-0% management fee. 10% performance fee on new highs only (high-water mark). No entry or exit fees. If there is no profit, there is no fee. See [Fees](../protocol/fees.md).
+ERC-4626 is a standard interface for tokenized vaults on EVM-compatible chains. It defines how deposits, withdrawals, and share accounting work. This standard makes the vault composable with other DeFi protocols and tools — your vault shares are standard ERC-20 tokens that can be transferred, used as collateral, or integrated by aggregators.
 
-## Can I lose money?
+## How does it work?
 
-Yes. The strategy has experienced drawdowns including -40.3% peak-to-trough. Smart contracts may contain bugs. Hyperliquid could experience downtime or failure. You should only deposit what you can afford to lose. See [Understanding Risks](../protocol/understanding-risks.md).
+### How does the grid trading strategy work?
 
-## How do I deposit?
+The strategy places orders at multiple price levels and profits from volatility within ranges. All trading parameters are managed off-chain by the trading bot — the strategy logic is intentionally not on-chain to protect intellectual property and prevent front-running. The vault contract on HyperEVM holds funds; the bot executes trades on HyperCore via an agent wallet that can only place trades, not withdraw funds. See [How It Works](../protocol/how-it-works.md) and [Security](../protocol/security.md).
 
-Connect a wallet (MetaMask, Rabby) to HyperEVM, approve USDC spending, and deposit. You receive vault shares immediately. See [Depositing](depositing.md).
+### What is the track record?
 
-## How do I withdraw?
++193.5% total return (TWR) over 13 months on the operator's personal account (closed 2026-03-23). Sharpe ratio 1.86, maximum drawdown -40.3%. The on-chain vault series (v2) starts 2026-04-01 and is accumulating live history. Full data and methodology: [Track Record](../transparency/track-record.md).
 
-Call `requestRedeem` with your shares, wait for the bot to close positions (~5 seconds normally), then call `claimRedeem` to receive USDC. See [Withdrawing](withdrawing.md).
+### What are the fees?
 
-## How long does a withdrawal take?
+0% management. 10% performance on new highs only (per-vault high-water mark, not per-depositor). No entry or exit fees. Fee logic is in the immutable vault contract. See [Fees](../protocol/fees.md).
 
-Under normal conditions, approximately 5 seconds. Under stress (large simultaneous withdrawals, thin market liquidity), it may take multiple bot iterations. In extreme cases, the guardian can trigger emergency withdrawal for pro-rata distribution.
+### How do I deposit?
 
-## Is the vault audited?
+Connect an EVM wallet to HyperEVM (Chain ID `999`), approve USDC spending, deposit. Step-by-step with on-chain verification at each stage: [Depositing](depositing.md).
 
-The contracts have undergone internal review with comprehensive testing. Source code is verified on-chain via Sourcify. A formal third-party audit is planned for Phase 1. See [Security](../protocol/security.md).
+### How do I withdraw?
 
-## What if there is a smart contract bug?
+Call `requestRedeem` with the shares you want to redeem, wait for the bot to close positions, call `claimRedeem` to receive USDC. See [Withdrawing](withdrawing.md).
 
-The vault uses an upgradeable proxy with a timelock. If a bug is found, the implementation can be updated after the timelock delay. In critical scenarios, the guardian can pause the vault and trigger emergency withdrawal. No smart contract is guaranteed to be bug-free.
+### How long does a withdrawal take?
 
-## What if the operator disappears?
+Under normal conditions, **30 seconds to 1 minute** — most of that is the HyperCore-to-HyperEVM bridge step. Under stress (concurrent large withdrawals, thin liquidity), longer. Per-request timestamps are publicly observable on the [Dune dashboard](https://dune.com/aspe/performance) so you can verify latency in real time rather than rely on our claim.
 
-Your funds remain in the vault smart contract. The guardian (a separate role) can trigger emergency withdrawal, distributing all assets pro-rata to depositors. The trading bot would stop, but you would not lose access to your capital.
+## What are the risks?
 
-## Can I verify operations on-chain?
+### Can I lose money?
 
-Yes. The vault is on HyperEVM and all transactions are visible on the [block explorer](https://explorer.hyperliquid.xyz). Trading activity is visible on HyperCore. The vault's total assets, share price, and fee state are queryable on-chain. See [Contract Addresses](../transparency/contract-addresses.md).
+Yes. The strategy has experienced drawdowns including -40.3% peak-to-trough. Smart contracts can contain bugs. Hyperliquid could experience downtime or fail. Only deposit what you can afford to lose. The full enumerated risk list is on [Understanding Risks](../protocol/understanding-risks.md).
 
-## What is ERC4626?
+### Is the vault audited?
 
-ERC4626 is a standard interface for tokenized vaults on Ethereum (and EVM-compatible chains). It defines how deposits, withdrawals, and share accounting work. This standard makes the vault compatible with other DeFi protocols and tools — your vault shares are standard ERC20 tokens that can be transferred, used as collateral, or integrated by aggregators.
+The contracts have a published Tier-1 self-audit ([SEC-004 v2.0](https://aspelabs.xyz/audit/)) with full methodology. Source code is verified on-chain. A formal external L2 audit is targeted for 2027-Q1, financed by revenue. See [Security](../protocol/security.md).
 
-## Is there a token?
+### What if there is a smart contract bug?
 
-No. There is no ASPE Labs governance token. Vault shares are the only token issued, and they represent direct ownership of vault assets. A token may be considered in later phases only if justified by traction and supported by a legal structure.
+The vault uses an ERC-1967 upgradeable proxy with a 7-day timelock on parameter changes. If a bug is found, the implementation can be updated after the timelock delay. In critical scenarios, the guardian can pause the vault and trigger emergency withdrawal so depositors can claim pro-rata. No smart contract is guaranteed to be bug-free.
+
+### What if the operator disappears?
+
+Your funds remain in the vault smart contract. The guardian role (held separately from the operator) can trigger emergency withdrawal, distributing all assets pro-rata to depositors. The trading bot would stop, but you would not lose access to your capital.
+
+## Verifying & integrating
+
+### Can I verify operations on-chain?
+
+Yes — and you should. The vault is on HyperEVM (Chain ID `999`) and all transactions are visible on [HyperScan](https://hyperscan.com/address/0xe67c82f0970D66d8b84dB43F2392E77CE7e4ED75). Trading activity is visible on HyperCore. Total assets, share price, and your balance are queryable on-chain — see [Contract Addresses](../transparency/contract-addresses.md) for the function list and [Data Access](../transparency/data-access.md) for code samples in Python, JavaScript, and curl.
+
+### How can I integrate the vault into my application?
+
+Use the standard ERC-4626 interface. The vault proxy is `0xe67c82f0970D66d8b84dB43F2392E77CE7e4ED75`. Permissionless reads, no API keys, no rate limits beyond your RPC provider. Code samples and recommended view functions are on the [Data Access](../transparency/data-access.md) page.
+
+### How can I use this docs site as AI context?
+
+Append `.md` to any documentation page URL to fetch the markdown source, or point your agent at [`llms-full.txt`](https://aspelabs.xyz/llms-full.txt). This documentation space is also exposed as a Model Context Protocol (MCP) server (auto-mounted by GitBook) so MCP-compatible clients can query it directly. See [Data Access — Use this page as AI context](../transparency/data-access.md#use-this-page-as-ai-context).
 
 ## Related links
 
 * [What is ASPE Labs?](../README.md) — overview
 * [How It Works](../protocol/how-it-works.md) — technical details
 * [Security](../protocol/security.md) — vault security model
+
+---
+
+*Last updated: 2026-04-29.*
