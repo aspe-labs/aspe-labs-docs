@@ -1,6 +1,18 @@
 # What is ASPE Labs?
 
-ASPE Labs is a quantitative yield lab building on-chain vault strategies. Our first product is an automated grid trading vault on [Hyperliquid](https://hyperliquid.xyz), offering verifiable real yield with full transparency.
+Most quantitative strategies are out of reach for ordinary capital — locked behind fund minimums, accreditation requirements, jurisdictional gates, KYC walls, or closed proprietary platforms. The track record sits in a PDF you have to ask for.
+
+ASPE Labs flips that. We run the strategy on-chain, publish the trades, the share price, the drawdowns and the smart-contract source code permissionlessly, and let anyone deposit in seconds. Our first product is an automated grid trading vault on [Hyperliquid](https://hyperliquid.xyz). One ERC-4626 deposit, one share token, one transparent share-price curve.
+
+## Where to start
+
+| If you're... | Start here |
+| --- | --- |
+| Evaluating the strategy as a potential depositor | [Track Record](transparency/track-record.md) and [Understanding Risks](protocol/understanding-risks.md) |
+| A developer integrating with the vault | [Data Access](transparency/data-access.md) and [Contract Addresses](transparency/contract-addresses.md) |
+| An AI agent or research tool gathering context | [llms-full.txt](https://aspelabs.xyz/llms-full.txt) and [Data Access](transparency/data-access.md) |
+| Curious about the mechanics | [How It Works](protocol/how-it-works.md) and [Fees](protocol/fees.md) |
+| Ready to deposit | [Depositing](using-the-vault/depositing.md) |
 
 ## Why ASPE Labs?
 
@@ -51,5 +63,7 @@ The vault operates automated grid trading on Hyperliquid perpetual markets. Depo
 * [Depositing](using-the-vault/depositing.md) — get started
 
 ---
+
+*Last updated: 2026-04-29.*
 
 > **Disclaimer.** ASPE Labs operates automated quantitative trading strategies on decentralized protocols. Performance figures shown (including total return, Sharpe ratio, drawdown, and monthly metrics) are historical and verified on-chain via Hyperliquid and Dune Analytics. Past performance does not guarantee or indicate future results. Trading on decentralized protocols involves risk of loss, including the total loss of deposited capital, smart-contract risk, liquidity risk, and operational risk. ASPE Labs is not a registered investment advisor, broker-dealer, or collective investment scheme, and does not provide investment advice. Users are responsible for assessing their own suitability, seeking independent professional advice, and complying with applicable laws and regulations in their jurisdiction.
